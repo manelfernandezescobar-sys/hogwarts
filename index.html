@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- Configuración para App Instalable (PWA) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hogwarts Score">
+    <meta name="theme-color" content="#740001">
+    
+    <!-- Icono para móviles -->
+    <link rel="apple-touch-icon" href="img/gryffindor.JPG">
+
+    <!-- Manifiesto en línea para icono en Android -->
+    <link rel="manifest" href='data:application/manifest+json,{
+        "name": "Hogwarts Score",
+        "short_name": "Hogwarts",
+        "start_url": ".",
+        "display": "standalone",
+        "background_color": "#f4e4bc",
+        "theme_color": "#740001",
+        "icons": [
+            {
+                "src": "img/gryffindor.JPG",
+                "sizes": "192x192",
+                "type": "image/png"
+            }
+        ]
+    }'>
+    
+    <title>Hogwarts Score</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --burgundy: #740001;
+            --parchment: #f4e4bc;
+            --dark-brown: #3d2b1f;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            background-image: radial-gradient(circle, #2c1e12 0%, #1a1a1a 100%);
+            font-family: 'Cinzel', serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark-brown);
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: var(--parchment);
+            padding: 1rem; 
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.2);
+            border: 6px double var(--gold);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 5px; left: 5px; right: 5px; bottom: 5px;
+            border: 1px solid var(--dark-brown);
+            pointer-events: none;
+            opacity: 0.2;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--burgundy);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin: 1rem 0;
+            font-size: clamp(1.4rem, 6vw, 2.2rem);
+            border-bottom: 3px double var(--gold);
+            padding-bottom: 5px;
+            width: 90%;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            padding: 0 5px;
+        }
+
+        .character-card {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.8rem;
+            border-radius: 10px;
+            border-left: 6px solid var(--dark-brown);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .img-container {
+            width: clamp(55px, 18vw, 85px);
+            height: clamp(55px, 18vw, 85px);
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid var(--gold);
+        }
+
+        .info { 
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .name {
+            font-weight: 700;
+            font-size: clamp(0.95rem, 4.5vw, 1.2rem);
+            margin: 0;
+            color: var(--burgundy);
+            text-align: left;
+        }
+
+        .score-circle {
+            background: var(--gold);
+            color: white;
+            width: clamp(35px, 12vw, 50px);
+            height: clamp(35px, 12vw, 50px);
+            border-radius: 20%; /* Estética más cuadrada/sello */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'MedievalSharp', cursive;
+            font-size: clamp(1rem, 5vw, 1.4rem);
+            font-weight: bold;
+            box-shadow: 0 2px 5px var(--shadow);
+            border: 3px solid #b8860b;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        button {
+            background: var(--burgundy);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 12px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            flex: 1;
+            touch-action: manipulation;
+        }
+
+        button:active {
+            background: var(--dark-brown);
+            transform: scale(0.95);
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.7rem;
+            color: var(--burgundy);
+            opacity: 0.6;
+            font-family: 'Cinzel', serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hogwarts Score</h1>
+        <div id="app"></div>
+        <div class="status-badge" id="online-status">App Online</div>
+    </div>
+
+    <script>
+        const characters = [
+            { id: 1, name: "Gryffindor", house: "gryffindor", score: 50, img: "img/gryffindor.JPG" },
+            { id: 2, name: "Hufflepuff", house: "hufflepuff", score: 50, img: "img/hufflepuff.JPG" },
+            { id: 3, name: "Slytherin", house: "slytherin", score: 30, img: "img/slytherin.JPG" }
+        ];
+
+        function render() {
+            const app = document.getElementById('app');
+            app.innerHTML = characters.map(char => `
+                <div class="character-card card-${char.house}">
+                    <div class="img-container">
+                        <img src="${char.img}" alt="${char.name}" onerror="this.src='https://via.placeholder.com/80?text=HP'">
+                    </div>
+                    <div class="info">
+                        <div class="header-info">
+                            <p class="name">${char.name}</p>
+                            <div class="score-circle" id="score-${char.id}">${char.score}</div>
+                        </div>
+                        <div class="controls">
+                            <button onclick="updateScore(${char.id}, 10)">+10</button>
+                            <button onclick="updateScore(${char.id}, -10)">-10</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.updateScore = (id, amt) => {
+            const char = characters.find(c => c.id === id);
+            if (char) {
+                char.score = Math.max(0, char.score + amt);
+                const el = document.getElementById(`score-${id}`);
+                el.innerText = char.score;
+                
+                el.style.transition = "transform 0.1s ease";
+                el.style.transform = "scale(1.2)";
+                setTimeout(() => el.style.transform = "scale(1)", 150);
+                
+                localStorage.setItem('hogwarts_scores_v2', JSON.stringify(characters));
+            }
+        };
+
+        const saved = localStorage.getItem('hogwarts_scores_v2');
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            characters.forEach((c, i) => {
+                if(parsed[i]) c.score = parsed[i].score;
+            });
+        }
+
+        // SERVICE WORKER - ESTRATEGIA: NETWORK FIRST
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swContent = `
+                    const CACHE_NAME = 'hogwarts-online-v1';
+                    const ASSETS = ['./', './index.html'];
+
+                    self.addEventListener('install', (e) => {
+                        self.skipWaiting();
+                        e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));
+                    });
+
+                    self.addEventListener('fetch', (e) => {
+                        // Intentar red primero, si falla, ir a caché
+                        e.respondWith(
+                            fetch(e.request).catch(() => caches.match(e.request))
+                        );
+                    });
+                `;
+                const blob = new Blob([swContent], {type: 'text/javascript'});
+                const url = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(url);
+            });
+        }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
